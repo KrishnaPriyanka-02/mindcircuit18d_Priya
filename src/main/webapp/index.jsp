@@ -105,7 +105,7 @@ h1 {
 
 <div class="fire"></div>
 
-<h1>MADHU KIRAN DEVOPS</h1>
+<h1>BATCH 18D DEVOPS</h1>
 
 <div class="subtitle">
     AUTOMATE • DEPLOY • INNOVATE
