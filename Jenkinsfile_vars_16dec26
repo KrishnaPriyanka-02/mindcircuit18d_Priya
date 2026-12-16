@@ -1,0 +1,52 @@
+pipeline {
+    agent any
+	
+    environment {
+        GIT_URL = 'https://github.com/devopstraininghub/mindcircuit18d.git'
+        GIT_BRANCH = 'main'
+        MAVEN_CMD = 'mvn clean install'
+        TOMCAT_URL = 'http://52.23.237.190:8090/'
+		CONTEXT_PATH = 'instamart'
+    }
+
+	
+    stages {
+	
+	
+	      stage('Clean Workspace') {
+            steps {
+                cleanWs()
+            }
+        }
+	
+	    
+        stage('git checkout') {
+            steps {
+                echo 'Cloning the git project repo for the Job Name: ${env.JOB_NAME}"'
+			    git branch: "${GIT_BRANCH}", 
+				url: "${GIT_URL}"
+				}
+            
+        }
+				
+        stage('Build Artifact') {
+            steps {
+                echo 'Building the artifact using maven'
+                sh "${MAVEN_CMD}"
+            }
+        }
+
+        stage('deploy') {
+            steps {
+                echo 'Deploying to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', 
+				credentialsId: 'tomcat', 
+				path: '', 
+				url: "${TOMCAT_URL}")], 
+				contextPath: "${CONTEXT_PATH}", 
+				onFailure: false, 
+				war: '**/*.war'
+            }
+        }		
+    }
+}
