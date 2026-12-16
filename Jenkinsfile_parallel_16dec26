@@ -1,0 +1,74 @@
+
+
+
+pipeline {
+    agent any
+
+    stages {
+	
+	
+        stage('GIT CHEKCOUT') {
+            steps {
+                echo 'Cloning GIT repo'
+				git branch: 'main', 
+				url: 'https://github.com/devopstraininghub/mindcircuit18d.git'
+            }
+        }
+		
+        stage('BUILD ARTIFACT') {
+            steps {
+                echo 'Building java project using maven'
+				sh 'mvn clean install'
+            }
+        }
+
+   
+   stage('Deploy to Multiple Environments') {
+            parallel {
+   
+
+        stage('DEPLOY to LAB') {
+            steps {
+                echo 'Deploying to Tomcat'
+				deploy adapters: [tomcat9(alternativeDeploymentContext: '',
+				credentialsId: 'tomcat', 
+				path: '', 
+				url: 'http://15.252.243.230:8090/')], 
+				contextPath: 'labapp', 
+				war: '**/*.war'
+            }
+        }	
+
+
+        stage('DEPLOY to SBOX') {
+            steps {
+                echo 'Deploying to Tomcat'
+				deploy adapters: [tomcat9(alternativeDeploymentContext: '',
+				credentialsId: 'tomcat', 
+				path: '', 
+				url: 'http://15.252.243.230:8090/')], 
+				contextPath: 'sboxapp', 
+				war: '**/*.war'
+            }
+        }	
+
+
+        stage('DEPLOY to UAT') {
+            steps {
+                echo 'Deploying to Tomcat'
+				deploy adapters: [tomcat9(alternativeDeploymentContext: '',
+				credentialsId: 'tomcat', 
+				path: '', 
+				url: 'http://15.252.243.230:8090/')], 
+				contextPath: 'uatapp', 
+				war: '**/*.war'
+            }
+        }	
+
+		
+		}
+		
+		}
+		
+    }
+}
