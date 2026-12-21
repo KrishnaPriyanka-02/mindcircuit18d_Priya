@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,91 +18,132 @@
 
         body {
             height: 100vh;
+            width: 100%;
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', sans-serif;
-            overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+
+            /* Uploaded background image */
+            background-image: url("background.webp");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            background-color: #020d23;
+        }
+
+        /* Dark overlay to hide the original text in the image */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(2, 13, 35, 0.96) 0%,
+                    rgba(2, 13, 35, 0.88) 32%,
+                    rgba(2, 13, 35, 0.25) 75%
+                );
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Name */
+        h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            font-weight: 800;
+            letter-spacing: 8px;
 
             background: linear-gradient(
-                120deg,
-                #00b4d8,
-                #48cae4,
-                #90e0ef,
-                #caf0f8,
-                #ade8f4
+                90deg,
+                #00c6d7,
+                #70e1e8,
+                #b5f5f5,
+                #00c6d7
             );
 
-            background-size: 400% 400%;
-            animation: seaWave 10s ease infinite;
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            animation:
+                shine 5s linear infinite,
+                glow 3s ease-in-out infinite alternate;
         }
 
-        @keyframes seaWave {
+        /* Job title */
+        h2 {
+            margin-top: 20px;
+            font-size: clamp(18px, 3vw, 27px);
+            font-weight: 500;
+            letter-spacing: 9px;
+            color: #a5eaf0;
+
+            animation: fadeIn 3s ease;
+        }
+
+        /* Tagline */
+        p {
+            margin-top: 30px;
+            font-size: clamp(13px, 2vw, 18px);
+            font-weight: 400;
+            letter-spacing: 5px;
+            color: #65dce5;
+            text-transform: lowercase;
+
+            animation: fadeIn 4s ease;
+        }
+
+        /* Glowing line */
+        .line {
+            width: 100px;
+            height: 3px;
+            margin: 25px auto 0;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #00d9e8,
+                transparent
+            );
+
+            box-shadow: 0 0 15px #00d9e8;
+        }
+
+        /* Animated gradient */
+        @keyframes shine {
             0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
+                background-position: 0% center;
             }
             100% {
-                background-position: 0% 50%;
+                background-position: 300% center;
             }
         }
 
-        .container {
-            text-align: center;
-            padding: 50px;
-            border: 1px solid rgba(255,255,255,0.5);
-            border-radius: 25px;
-            background: rgba(255,255,255,0.18);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 10px 40px rgba(0,70,100,0.2);
-
-            animation: fadeIn 2s ease;
-        }
-
-        h1 {
-            font-size: 65px;
-            font-weight: 800;
-            letter-spacing: 5px;
-            color: #ffffff;
-            text-shadow: 0 0 15px #0077b6,
-                         0 0 30px #00b4d8;
-
-            animation: glow 3s ease-in-out infinite alternate;
-        }
-
-        h2 {
-            margin-top: 15px;
-            font-size: 20px;
-            letter-spacing: 8px;
-            color: #005f73;
-            font-weight: 600;
-        }
-
-        p {
-            margin-top: 25px;
-            font-size: 17px;
-            letter-spacing: 3px;
-            color: #023e58;
-            text-transform: lowercase;
-        }
-
+        /* Text glow */
         @keyframes glow {
             from {
-                text-shadow: 0 0 10px #ffffff,
-                             0 0 20px #00b4d8;
+                filter: drop-shadow(0 0 5px #00bcd4);
             }
             to {
-                text-shadow: 0 0 20px #ffffff,
-                             0 0 40px #0077b6;
+                filter: drop-shadow(0 0 20px #00d9e8);
             }
         }
 
+        /* Fade-in effect */
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(25px);
             }
             to {
                 opacity: 1;
@@ -109,28 +151,27 @@
             }
         }
 
+        /* Mobile responsive */
         @media (max-width: 600px) {
-            .container {
-                padding: 30px 20px;
-            }
-
             h1 {
-                font-size: 38px;
+                letter-spacing: 4px;
             }
 
             h2 {
-                font-size: 14px;
                 letter-spacing: 5px;
             }
 
             p {
-                font-size: 12px;
+                letter-spacing: 2px;
             }
         }
+
     </style>
 </head>
 
 <body>
+
+    <div class="overlay"></div>
 
     <div class="container">
 
@@ -138,7 +179,9 @@
 
         <h2>DEVOPS ENGINEER</h2>
 
-        <p>build &amp; automate &amp; deploy</p>
+        <div class="line"></div>
+
+        <p>build | automate | deploy</p>
 
     </div>
 
