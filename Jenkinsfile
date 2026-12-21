@@ -2,33 +2,36 @@ pipeline {
     agent any
 
     stages {
-        stage('git checkout') {
+        stage('Git Checkout') {
             steps {
-                echo 'Cloning the git project repo'
-			    git branch: 'main', 
-				url: 'https://github.com/devopstraininghub/mindcircuit18d.git'
+                echo 'Cloning the Git project repo'
+				git branch: 'main', 
+				url: 'https://github.com/KrishnaPriyanka-02/mindcircuit18d_Priya.git'
 				
             }
         }
-				
-        stage('Build Artifact') {
+		
+		stage('Build artifact') {
             steps {
-                echo 'Building the artifact using maven'
-                sh 'mvn clean install'
+                echo 'Building the artifact using Maven'
+				sh 'mvn clean install'
+				
             }
         }
-
-        stage('deploy') {
+		
+		stage('Deploy') {
             steps {
-                echo 'Deploying to tomcat'
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', 
-				credentialsId: 'tomcat', 
+                echo 'Deploying to Tomcat'
+				deploy adapters: [tomcat9(alternativeDeploymentContext: '', 
+				credentialsId: 'Priya-Tomcat', 
 				path: '', 
-				url: 'http://52.23.237.126:8090/')], 
-				contextPath: 'b18app', 
+				url: 'http://ec2-13-239-98-163.ap-southeast-2.compute.amazonaws.com:8090/')], 
+				contextPath: 'Priya2', 
 				onFailure: false, 
 				war: '**/*.war'
+				
             }
-        }		
+        }
     }
 }
+
