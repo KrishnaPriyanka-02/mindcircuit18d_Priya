@@ -1,113 +1,146 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVOPS Fire</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <title>Priyanka | DevOps Engineer</title>
 
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: radial-gradient(
-        circle at center,
-        #581000,
-        #1a0500 55%,
-        #000 100%
-    );
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* Animated fire background */
-.fire {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 50% 100%,
-        #ff4500 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 100%,
-        #ff8c00 0%, transparent 35%),
-        radial-gradient(ellipse at 80% 100%,
-        #ff2200 0%, transparent 40%);
-    animation: fireGlow 2s infinite alternate;
-}
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
 
-@keyframes fireGlow {
-    from {
-        filter: brightness(0.8);
-        transform: scale(1);
-    }
-    to {
-        filter: brightness(1.6);
-        transform: scale(1.08);
-    }
-}
+            background: linear-gradient(
+                120deg,
+                #00b4d8,
+                #48cae4,
+                #90e0ef,
+                #caf0f8,
+                #ade8f4
+            );
 
-/* DEVOPS heading */
-h1 {
-    position: relative;
-    z-index: 2;
-    font-family: Arial, sans-serif;
-    font-size: clamp(55px, 12vw, 130px);
-    font-weight: 900;
-    letter-spacing: 12px;
-    text-transform: uppercase;
+            background-size: 400% 400%;
+            animation: seaWave 10s ease infinite;
+        }
 
-    background: linear-gradient(
-        180deg,
-        #fff7b0,
-        #ffae00,
-        #ff4500,
-        #b30000
-    );
+        @keyframes seaWave {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+        .container {
+            text-align: center;
+            padding: 50px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0,70,100,0.2);
 
-    filter: drop-shadow(0 0 15px #ff4500)
-            drop-shadow(0 0 35px #ff2200);
+            animation: fadeIn 2s ease;
+        }
 
-    animation: flicker 1.5s infinite alternate;
-}
+        h1 {
+            font-size: 65px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #0077b6,
+                         0 0 30px #00b4d8;
 
-@keyframes flicker {
-    0% {
-        filter: drop-shadow(0 0 10px #ff4500);
-    }
-    100% {
-        filter: drop-shadow(0 0 30px #ffae00)
-                drop-shadow(0 0 60px #ff2200);
-    }
-}
+            animation: glow 3s ease-in-out infinite alternate;
+        }
 
-.subtitle {
-    position: absolute;
-    top: 62%;
-    z-index: 2;
-    color: #ffcc99;
-    font-family: Arial, sans-serif;
-    letter-spacing: 6px;
-    font-size: 14px;
-}
-</style>
+        h2 {
+            margin-top: 15px;
+            font-size: 20px;
+            letter-spacing: 8px;
+            color: #005f73;
+            font-weight: 600;
+        }
+
+        p {
+            margin-top: 25px;
+            font-size: 17px;
+            letter-spacing: 3px;
+            color: #023e58;
+            text-transform: lowercase;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ffffff,
+                             0 0 20px #00b4d8;
+            }
+            to {
+                text-shadow: 0 0 20px #ffffff,
+                             0 0 40px #0077b6;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            h2 {
+                font-size: 14px;
+                letter-spacing: 5px;
+            }
+
+            p {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="fire"></div>
+    <div class="container">
 
-<h1>DEVOPS</h1>
+        <h1>PRIYANKA</h1>
 
+        <h2>DEVOPS ENGINEER</h2>
 
+        <p>build &amp; automate &amp; deploy</p>
+
+    </div>
 
 </body>
 </html>
