@@ -175,7 +175,7 @@
 
     <div class="container">
 
-        <h1>KRISHNA PRIYANKA</h1>
+        <h1>G KRISHNA PRIYANKA</h1>
 
         <h2>DEVOPS ENGINEER</h2>
 
